@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="hi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>साप्ताहिक ज्ञान योद्धा परीक्षा (स्टेप-बाय-स्टेप मोड)</title>
+<style>
+:root{--bg:#eef2ff;--card:#fff;--ink:#172554;--accent:#4338ca;--line:#dbe3f3;--ok:#0f766e}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,"Noto Sans Devanagari",sans-serif;background:linear-gradient(135deg,#e0e7ff,#f0fdfa);color:#172033;min-height:100vh}
+header{background:linear-gradient(110deg,#111827,#4338ca);color:white;text-align:center;padding:24px 14px}header h1{margin:0 0 8px;font-size:clamp(22px,5vw,32px)}header p{margin:0;color:#e0e7ff}
+.wrap{max-width:850px;margin:18px auto;padding:0 12px 60px}.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:16px;box-shadow:0 8px 24px #1e1b4b0d}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1;min-width:180px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+label{display:block;font-weight:700;margin:8px 0 6px;font-size:16px;color:#1e293b}
+input,textarea,select{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:10px;font:inherit;font-size:16px;background:#fff}
+input:focus,select:focus,textarea:focus{outline:2px solid #4338ca;border-color:#4338ca}
+button{border:0;border-radius:10px;padding:11px 18px;font-weight:700;font-size:15px;cursor:pointer;background:var(--accent);color:white;margin:5px 4px 5px 0;transition:opacity .15s}
+button:hover{opacity:.92}button:disabled{opacity:.45;cursor:not-allowed}
+button.secondary{background:#0f766e}button.light{background:#e0e7ff;color:#312e81}button.gold{background:#a16207}button.warn{background:#b45309}button.danger{background:#b91c1c}
+.qcard{border:1px solid var(--line);border-radius:13px;padding:16px;margin:12px 0;background:#fff}.qhead{display:flex;justify-content:space-between;gap:8px;align-items:center;color:#4338ca;font-weight:800;flex-wrap:wrap}
+.option{display:flex;gap:9px;align-items:flex-start;padding:11px;border:1px solid #e2e8f0;border-radius:9px;margin:9px 0;cursor:pointer}.option input{width:auto;margin-top:4px}.option:has(input:checked){border-color:#4f46e5;background:#eef2ff}
+.small,.hint{font-size:13px;color:#64748b}.hidden{display:none!important}.editor{background:#f8fafc;border:1px dashed #94a3b8;border-radius:12px;padding:12px;margin-top:10px}
+.profile{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.profile img{width:82px;height:82px;object-fit:cover;border-radius:50%;border:3px solid #cbd5e1}
+.xp{font-size:28px;font-weight:900;color:#a16207}.bar{height:12px;background:#e2e8f0;border-radius:20px;overflow:hidden}.bar span{display:block;height:100%;background:linear-gradient(90deg,#64748b,#d4a017);width:0;transition:width .3s}
+.rank{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid #e2e8f0;border-radius:12px;margin:9px 0;background:linear-gradient(90deg,#f8fafc,#fff)}
+.medal{width:48px;height:48px;flex:none;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#e2e8f0,#94a3b8);color:#1e293b;font-weight:900;border:3px solid #fff;box-shadow:0 0 0 1px #94a3b8}
+.rank:nth-child(n+12) .medal{background:linear-gradient(145deg,#fef3c7,#d97706);color:#78350f;box-shadow:0 0 0 1px #d97706}
+.rank b{display:block}.rank small{color:#64748b}.tag{margin-left:auto;font-weight:800;color:#475569;white-space:nowrap}
+.camera{display:flex;flex-direction:column;gap:10px;align-items:center}.camera video,.camera img{width:min(100%,340px);aspect-ratio:4/3;object-fit:cover;border-radius:13px;background:#0f172a;border:2px solid #cbd5e1}.camera img{display:none}
+.result{font-size:18px;font-weight:800;color:#0f766e}
+.timer-box{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#eef2ff;border:1px solid #c7d2fe;border-radius:14px;padding:12px 14px;margin-bottom:12px}
+.timer-clock{font-size:clamp(22px,4vw,30px);font-weight:900;font-variant-numeric:tabular-nums;color:#1e1b4b;background:#fff;padding:6px 14px;border-radius:10px;border:1px solid #cbd5e1}
+.timer-clock.warn{color:#b45309;border-color:#f59e0b;background:#fffbeb}
+.timer-clock.danger{color:#b91c1c;border-color:#ef4444;background:#fef2f2}
+.nav-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.palette-wrap{margin-top:14px;padding:12px;background:#f8fafc;border:1px solid var(--line);border-radius:12px}
+.palette{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:6px;margin-top:8px}
+.pbtn{padding:7px 0;margin:0;border-radius:8px;font-size:13px;font-weight:800;border:1px solid #cbd5e1;background:#fff;color:#334155;cursor:pointer;text-align:center}
+.pbtn.answered{background:#0f766e;color:#fff;border-color:#0f766e}
+.pbtn.current{outline:3px solid #4338ca;outline-offset:1px;border-color:#4338ca;font-weight:900}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:#475569;margin-top:8px}
+.dot{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:middle;margin-right:4px;border:1px solid #cbd5e1;background:#fff}
+.dot.answered{background:#0f766e;border-color:#0f766e}.dot.current{border:2px solid #4338ca;background:#eef2ff}
+.save-box{background:#f8fafc;border:1px solid #cbd5e1;border-radius:12px;padding:12px;margin-top:12px}
+.saved-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 10px;background:#fff;border:1px solid #e2e8f0;border-radius:8px;margin-top:8px;flex-wrap:wrap}
+
+/* Step Wizard Styles */
+.step-indicator{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin-bottom:16px;box-shadow:0 4px 12px #1e1b4b0a}
+.step-top{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:14px;color:#312e81;margin-bottom:8px}
+.step-badge{background:#eef2ff;color:#4338ca;padding:4px 10px;border-radius:99px;font-size:13px;font-weight:800}
+.big-input{font-size:18px;padding:14px;margin:10px 0}
+.step-icon{font-size:40px;margin-bottom:6px;display:block}
+.step-panel{animation:fadeIn .25s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+
+/* Dashboard / Attempts List Styles */
+.dash-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.dash-controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.dash-controls input,.dash-controls select{width:auto;min-width:190px;padding:9px 12px;font-size:14px}
+.table-wrap{width:100%;overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:#fff}
+table.attempts{width:100%;border-collapse:collapse;font-size:14px;min-width:720px}
+table.attempts th{background:#f8fafc;color:#334155;font-weight:800;text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+table.attempts td{padding:10px 12px;border-bottom:1px solid #eef2f7;vertical-align:middle}
+table.attempts tr:hover td{background:#f8faff}
+.stu-cell{display:flex;align-items:center;gap:10px}
+.stu-avatar{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid #c7d2fe;background:#eef2ff;flex:none;cursor:pointer}
+.stu-avatar-ph{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#e0e7ff;color:#312e81;font-weight:900;font-size:14px;border:2px solid #c7d2fe;flex:none}
+.pill{display:inline-block;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:800;white-space:nowrap}
+.pill-ok{background:#ccfbf1;color:#0f766e}
+.pill-rank{background:#fef3c7;color:#92400e}
+.pill-pass{background:#dcfce7;color:#166534}
+.pill-fail{background:#fee2e2;color:#991b1b}
+.row-actions{display:flex;gap:6px;flex-wrap:wrap}
+.row-actions button{padding:6px 10px;font-size:12px;margin:0}
+
+@media print{
+  header,.no-print,.step-indicator,.palette-wrap,.nav-bar,.save-box{display:none!important}
+  body{background:white;color:#000}
+  .panel{box-shadow:none;break-inside:avoid;border:1px solid #cbd5e1}
+  .step-panel{display:block!important}
+  .print-only{display:block!important}
+}
+.print-only{display:none}
+</style></head><body>
+<header>
+  <h1>⚔️ साप्ताहिक ज्ञान योद्धा</h1>
+  <p>स्टेप-बाय-स्टेप परीक्षा · 50 प्रश्न · XP (0 से 8000) के आधार पर 20 रैंक</p>
+</header>
+
+<div class="wrap">
+  <!-- Progress / Step Indicator -->
+  <div class="step-indicator no-print" id="stepIndicator">
+    <div class="step-top">
+      <span id="stepTitle">चरण 1: विद्यार्थी का नाम</span>
+      <span class="step-badge" id="stepCount">स्टेप 1 / 7</span>
+    </div>
+    <div class="bar"><span id="stepProgressBar" style="width:14%"></span></div>
+  </div>
+
+  <!-- STEP 1: विद्यार्थी का नाम -->
+  <section class="panel step-panel" id="step-1">
+    <span class="step-icon">👤</span>
+    <h2>1. विद्यार्थी का नाम</h2>
+    <p class="small">शुरू करने के लिए कृपया अपना पूरा नाम लिखें और <b>आगे बढ़ें</b> पर क्लिक करें।</p>
+    <label for="student">विद्यार्थी का पूरा नाम</label>
+    <input id="student" class="big-input" placeholder="यहाँ अपना नाम लिखें..." autofocus>
+    <div class="nav-bar">
+      <button class="danger" onclick="resetExam(true)">🔄 सब रीफ्रेश करें</button>
+      <button class="light" onclick="openAttemptsDrawer()">📋 विद्यार्थी सूची</button>
+      <button class="secondary" onclick="goStep(2)">आगे बढ़ें →</button>
+    </div>
+  </section>
+
+  <!-- STEP 2: विद्यार्थी क्रमांक / ID -->
+  <section class="panel step-panel hidden" id="step-2">
+    <span class="step-icon">🪪</span>
+    <h2>2. विद्यार्थी क्रमांक / ID</h2>
+    <p class="small">अपना रोल नंबर या विद्यार्थी ID दर्ज करें।</p>
+    <label for="studentId">विद्यार्थी क्रमांक / ID</label>
+    <input id="studentId" class="big-input" placeholder="जैसे: GY-001">
+    <div class="nav-bar">
+      <button class="light" onclick="goStep(1)">← पीछे जाएँ</button>
+      <button class="secondary" onclick="goStep(3)">आगे बढ़ें →</button>
+    </div>
+  </section>
+
+  <!-- STEP 3: परीक्षा दिनांक -->
+  <section class="panel step-panel hidden" id="step-3">
+    <span class="step-icon">📅</span>
+    <h2>3. परीक्षा दिनांक</h2>
+    <p class="small">आज की तारीख या परीक्षा की दिनांक चुनें।</p>
+    <label for="examDate">परीक्षा दिनांक</label>
+    <input id="examDate" type="date" class="big-input">
+    <div class="nav-bar">
+      <button class="light" onclick="goStep(2)">← पीछे जाएँ</button>
+      <button class="secondary" onclick="goStep(4)">आगे बढ़ें →</button>
+    </div>
+  </section>
+
+  <!-- STEP 4: लाइव फोटो / गैलरी -->
+  <section class="panel step-panel hidden" id="step-4">
+    <span class="step-icon">📸</span>
+    <h2>4. विद्यार्थी की लाइव इमेज</h2>
+    <p class="small">आप चाहें तो लाइव फोटो ले सकते हैं या गैलरी से चुन सकते हैं। (यह वैकल्पिक है, आप सीधे आगे भी बढ़ सकते हैं।)</p>
+    <div class="camera">
+      <video id="video" autoplay playsinline muted></video>
+      <img id="photo" alt="विद्यार्थी की फोटो">
+      <div class="no-print">
+        <button onclick="startCamera()">कैमरा चालू करें</button>
+        <button class="gold" onclick="takePhoto()">📷 लाइव फोटो लें</button>
+        <button class="light" onclick="document.getElementById('upload').click()">गैलरी से फोटो चुनें</button>
+        <input id="upload" type="file" accept="image/*" capture="user" style="display:none" onchange="choosePhoto(event)">
+        <button class="light" onclick="stopCamera()">कैमरा बंद करें</button>
+      </div>
+      <canvas id="canvas" hidden></canvas>
+    </div>
+    <div class="nav-bar">
+      <button class="light" onclick="goStep(3)">← पीछे जाएँ</button>
+      <button class="secondary" onclick="goStep(5)">आगे बढ़ें →</button>
+    </div>
+  </section>
+
+  <!-- STEP 5: परीक्षा समय और टाइमर सेटिंग -->
+  <section class="panel step-panel hidden" id="step-5">
+    <span class="step-icon">⏱️</span>
+    <h2>5. परीक्षा समय और नियम</h2>
+    <div class="grid">
+      <div>
+        <label for="timePreset">समय विकल्प चुनें</label>
+        <select id="timePreset" onchange="handleTimePresetChange()">
+          <option value="15">15 मिनट</option>
+          <option value="25">25 मिनट</option>
+          <option value="30" selected>30 मिनट</option>
+          <option value="45">45 मिनट</option>
+          <option value="50">50 मिनट (1 प्रश्न = 1 मिनट)</option>
+          <option value="60">60 मिनट</option>
+          <option value="custom">कस्टम मिनट</option>
+          <option value="0">असीमित समय (कोई टाइमर नहीं)</option>
+        </select>
+      </div>
+      <div id="customTimeWrap" class="hidden">
+        <label for="customMinutes">कस्टम समय (मिनट, 1–300)</label>
+        <input id="customMinutes" type="number" min="1" max="300" value="40" onchange="applySelectedDuration()">
+      </div>
+      <div>
+        <label for="autoSubmitToggle">समय समाप्त होने पर</label>
+        <select id="autoSubmitToggle">
+          <option value="auto" selected>अपने आप परीक्षा जमा हो जाए</option>
+          <option value="alert">केवल सूचना मिले (जमा न हो)</option>
+        </select>
+      </div>
+    </div>
+    <div class="hint" style="margin-top:12px">
+      • कुल प्रश्न: 50 · प्रत्येक सही उत्तर = +1 अंक (गलत उत्तर = -1 अंक, खाली = 0 अंक)<br>
+      • <b>परीक्षा शुरू करें</b> दबाते ही टाइमर शुरू हो जाएगा और इसे बीच में रोका नहीं जा सकेगा।
+    </div>
+    <div class="nav-bar">
+      <button class="light" onclick="goStep(4)">← पीछे जाएँ</button>
+      <button class="gold" onclick="beginExam()">🚀 परीक्षा शुरू करें →</button>
+    </div>
+  </section>
+
+  <!-- STEP 6: परीक्षा प्रश्नपत्र -->
+  <section class="panel step-panel hidden" id="step-6">
+    <div class="timer-box no-print">
+      <div>
+        <div class="small" id="timerStatus">परीक्षा चल रही है...</div>
+        <div class="hint" id="timerMeta">निर्धारित समय: 30 मिनट</div>
+      </div>
+      <div class="timer-clock" id="timerDisplay">30:00</div>
+    </div>
+    <div class="row" style="align-items:center">
+      <div>
+        <h2 style="margin:0">📘 परीक्षा प्रश्नपत्र</h2>
+        <span class="small" id="modeHint">एक बार में एक प्रश्न दिखाई देगा।</span>
+      </div>
+      <div style="text-align:right">
+        <button class="light no-print" id="btnToggleView" onclick="toggleViewMode()">📋 सभी प्रश्न देखें</button>
+        <div class="small" id="progress" style="font-weight:700;margin-top:4px">0 / 50 उत्तर दिए</div>
+      </div>
+    </div>
+    <div id="quiz"></div>
+    <div id="navControls" class="nav-bar no-print">
+      <div>
+        <button class="light" id="btnPrev" onclick="goQuestion(currentIndex - 1)">← पिछला प्रश्न</button>
+        <button id="btnNext" onclick="goQuestion(currentIndex + 1)">अगला प्रश्न →</button>
+      </div>
+      <div>
+        <button class="light" id="btnClearAns" onclick="clearCurrentAnswer()">उत्तर हटाएँ</button>
+        <button class="secondary" onclick="submitQuiz()">✅ परीक्षा जमा करें</button>
+      </div>
+    </div>
+    <div id="paletteWrap" class="palette-wrap no-print">
+      <div class="small"><b>प्रश्न नंबर पैलेट:</b></div>
+      <div class="palette" id="palette"></div>
+      <div class="legend">
+        <span><i class="dot answered"></i>उत्तर दिया गया</span>
+        <span><i class="dot"></i>बाकी है</span>
+        <span><i class="dot current"></i>वर्तमान प्रश्न</span>
+      </div>
+    </div>
+    <div class="nav-bar no-print">
+      <button class="light" onclick="goStep(5)">← सेटिंग्स</button>
+    </div>
+  </section>
+
+  <!-- STEP 7: परिणाम, प्रोफाइल, रैंक और PDF सेव -->
+  <div id="step-7" class="step-panel hidden">
+    <section class="panel">
+      <h2>🏅 योद्धा प्रोफाइल और अंक रैंक</h2>
+      <div class="profile">
+        <img id="profilePhoto" alt="प्रोफाइल फोटो" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Crect width='100%25' height='100%25' fill='%23e2e8f0'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' font-size='42' fill='%2364748b'%3E%3F%3C/text%3E%3C/svg%3E">
+        <div>
+          <b id="profileName">विद्यार्थी का नाम</b>
+          <div id="profileId" class="hint">ID: —</div>
+          <div id="profileDate" class="hint">दिनांक: —</div>
+          <div class="xp" id="xpText">0 XP</div>
+          <b id="rankName">नवीन योद्धा</b>
+        </div>
+      </div>
+      <p id="nextText" class="hint"></p>
+      <div class="bar"><span id="barFill"></span></div>
+    </section>
+
+    <section class="panel">
+      <h2>📊 परीक्षा परिणाम और PDF / फ़ाइल सेव</h2>
+      <div id="result" class="small">परीक्षा जमा करने के बाद सही, गलत और अंक का परिणाम यहाँ दिखेगा।</div>
+      <div id="reviewActions" class="no-print" style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"></div>
+      <div id="reviewBox" style="margin-top:12px"></div>
+      <div class="no-print" style="margin-top:12px">
+        <button class="gold" onclick="saveAsPDF()">📄 PDF के रूप में सेव करें</button>
+        <button class="light" onclick="saveFilePrompt()">💾 फ़ाइल सेव करें (HTML)</button>
+        <button class="danger" onclick="resetExam(true)">🔄 सब एक साथ रीफ्रेश (नई परीक्षा)</button>
+      </div>
+      <div class="save-box no-print">
+        <div class="small"><b>📌 PDF सेव करने के लिए:</b> प्रिंट डायलॉग में <b>Destination / Printer</b> → <b>"Save as PDF"</b> चुनें।</div>
+        <label for="pdfUpload" style="margin-top:8px">अपनी बनी हुई PDF फ़ाइल यहाँ सेव करें:</label>
+        <input id="pdfUpload" type="file" accept="application/pdf,.pdf" onchange="handlePdfSave(event)">
+        <div id="savedPdfList"></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>🛡️ 20 योद्धा रैंक सूची</h2>
+      <div id="ranks"></div>
+      <div class="no-print" style="margin-top:10px">
+        <button class="light" onclick="saveProfile()">💾 विद्यार्थी विवरण सुरक्षित करें</button>
+        <button class="danger" onclick="resetRankOnly()">🏅 केवल रैंक/अंक रीसेट करें</button>
+      </div>
+    </section>
+
+    
+    <section class="panel no-print" id="attemptsPanel">
+      <div class="dash-top">
+        <div>
+          <h2 style="margin:0">📋 परीक्षा देने वाले विद्यार्थियों की सूची</h2>
+          <div class="small">इमेज की तरह फोटो, नाम, ID, दिनांक, स्कोर/XP, रैंक और एक्शन</div>
+        </div>
+        <div class="dash-controls">
+          <input id="attemptSearch" type="search" placeholder="नाम या ID खोजें..." oninput="renderAttemptsList()">
+          <select id="attemptStatusFilter" onchange="renderAttemptsList()">
+            <option value="all">सभी (पास + फेल)</option>
+            <option value="pass">केवल पास</option>
+            <option value="fail">केवल फेल</option>
+          </select>
+          <input id="passMarkInput" type="number" value="25" min="0" max="50" title="पास अंक (न्यूनतम)" style="width:92px;min-width:85px" oninput="renderAttemptsList()" placeholder="पास अंक">
+          <select id="attemptSort" onchange="renderAttemptsList()">
+            <option value="newest">नवीनतम पहले</option>
+            <option value="score">सबसे अधिक स्कोर</option>
+            <option value="name">नाम (A-Z)</option>
+          </select>
+          <button type="button" class="light" onclick="exportAttemptsJSON()">⬇ JSON</button>
+          <button type="button" class="danger" onclick="clearAttemptsList()">🗑 सूची साफ़ करें</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="attempts">
+          <thead>
+            <tr>
+              <th>विद्यार्थी (फोटो + नाम)</th>
+              <th>ID</th>
+              <th>दिनांक</th>
+              <th>सही / गलत / खाली</th>
+              <th>स्कोर</th>
+              <th>स्थिति</th>
+              <th>रैंक</th>
+              <th>एक्शन</th>
+            </tr>
+          </thead>
+          <tbody id="attemptsBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel no-print">
+      <h2>✏️ प्रश्न संपादन (शिक्षक / एडमिन के लिए)</h2>
+      <button class="light" onclick="toggleEditor()">संपादन खोलें / बंद करें</button>
+      <button class="secondary" onclick="saveQuestions()">💾 बदलाव सुरक्षित करें</button>
+      <button class="light" onclick="exportQuestions()">⬇ JSON डाउनलोड</button>
+      <label class="small">JSON से प्रश्न आयात करें:</label>
+      <input type="file" accept=".json,application/json" onchange="importQuestions(event)">
+      <div id="editor" class="hidden"></div>
+    </section>
+  </div>
+</div>
+
+<script>
+const starter = [
+["भारत की राजधानी कौन-सी है?",["नई दिल्ली","मुंबई","कोलकाता","चेन्नई"],0],
+["भारत का राष्ट्रीय पशु कौन है?",["शेर","बाघ","हाथी","तेंदुआ"],1],
+["भारत का राष्ट्रीय पक्षी कौन है?",["तोता","कबूतर","मोर","हंस"],2],
+["भारत का राष्ट्रीय फूल कौन-सा है?",["गुलाब","कमल","चमेली","गेंदा"],1],
+["भारत का संविधान कब लागू हुआ?",["15 अगस्त 1947","26 जनवरी 1950","2 अक्टूबर 1950","26 नवंबर 1949"],1],
+["भारत का स्वतंत्रता दिवस कब मनाया जाता है?",["26 जनवरी","2 अक्टूबर","15 अगस्त","14 नवंबर"],2],
+["गणतंत्र दिवस कब मनाया जाता है?",["26 जनवरी","15 अगस्त","5 सितंबर","14 नवंबर"],0],
+["महात्मा गांधी का जन्मदिन कब है?",["14 नवंबर","2 अक्टूबर","23 मार्च","12 जनवरी"],1],
+["भारत के प्रथम प्रधानमंत्री कौन थे?",["सरदार पटेल","डॉ. राजेंद्र प्रसाद","जवाहरलाल नेहरू","लाल बहादुर शास्त्री"],2],
+["भारत के प्रथम राष्ट्रपति कौन थे?",["डॉ. राजेंद्र प्रसाद","डॉ. राधाकृष्णन","ए.पी.जे. अब्दुल कलाम","जाकिर हुसैन"],0],
+["सौरमंडल का सबसे बड़ा ग्रह कौन-सा है?",["पृथ्वी","मंगल","बृहस्पति","शुक्र"],2],
+["लाल ग्रह किसे कहा जाता है?",["शनि","मंगल","बुध","नेपच्यून"],1],
+["पृथ्वी का प्राकृतिक उपग्रह कौन है?",["सूर्य","चंद्रमा","मंगल","शुक्र"],1],
+["पौधे भोजन बनाने के लिए किस प्रक्रिया का उपयोग करते हैं?",["श्वसन","प्रकाश संश्लेषण","वाष्पीकरण","पाचन"],1],
+["पानी का रासायनिक सूत्र क्या है?",["CO2","O2","H2O","NaCl"],2],
+["मानव शरीर में रक्त पंप करने वाला अंग कौन-सा है?",["फेफड़ा","हृदय","यकृत","गुर्दा"],1],
+["सामान्यतः वयस्क मानव शरीर में कितनी हड्डियाँ होती हैं?",["206","208","201","210"],0],
+["विटामिन C का अच्छा स्रोत कौन-सा है?",["नींबू","चावल","घी","नमक"],0],
+["ध्वनि किस माध्यम में नहीं चल सकती?",["जल","वायु","निर्वात","लोहा"],2],
+["बल की SI इकाई क्या है?",["जूल","न्यूटन","वाट","पास्कल"],1],
+["एक सप्ताह में कितने दिन होते हैं?",["5","6","7","8"],2],
+["एक वर्ष में सामान्यतः कितने महीने होते हैं?",["10","11","12","13"],2],
+["1000 मीटर कितने किलोमीटर के बराबर हैं?",["1","10","100","0.1"],0],
+["15 × 4 का मान क्या है?",["45","50","60","65"],2],
+["144 का वर्गमूल क्या है?",["10","11","12","14"],2],
+["सबसे छोटी अभाज्य संख्या कौन-सी है?",["0","1","2","3"],2],
+["त्रिभुज की कितनी भुजाएँ होती हैं?",["2","3","4","5"],1],
+["एक दर्जन में कितनी वस्तुएँ होती हैं?",["10","12","14","16"],1],
+["भारत की मुद्रा क्या है?",["डॉलर","रुपया","येन","यूरो"],1],
+["भारतीय रिजर्व बैंक का मुख्यालय कहाँ है?",["नई दिल्ली","मुंबई","चेन्नई","हैदराबाद"],1],
+["छत्तीसगढ़ की राजधानी क्या है?",["बिलासपुर","रायपुर","दुर्ग","जगदलपुर"],1],
+["छत्तीसगढ़ राज्य का गठन कब हुआ?",["1 नवंबर 2000","15 अगस्त 2000","26 जनवरी 2001","1 मई 2001"],0],
+["भारत का सबसे बड़ा राज्य (क्षेत्रफल के अनुसार) कौन-सा है?",["मध्य प्रदेश","महाराष्ट्र","राजस्थान","उत्तर प्रदेश"],2],
+["गंगा नदी का उद्गम किस हिमनद से माना जाता है?",["सियाचिन","गंगोत्री","पिंडारी","जेमू"],1],
+["भारत का राष्ट्रीय गान किसने लिखा?",["बंकिमचंद्र चट्टोपाध्याय","रवींद्रनाथ टैगोर","प्रेमचंद","सुभाषचंद्र बोस"],1],
+["'जन गण मन' भारत का क्या है?",["राष्ट्रीय गीत","राष्ट्रीय गान","राष्ट्रीय नारा","राष्ट्रीय प्रतीक"],1],
+["कंप्यूटर का मस्तिष्क किसे कहा जाता है?",["मॉनिटर","CPU","की-बोर्ड","माउस"],1],
+["की-बोर्ड किस प्रकार का उपकरण है?",["इनपुट","आउटपुट","स्टोरेज","प्रिंटिंग"],0],
+["WWW का पूरा नाम क्या है?",["World Wide Web","Wide World Work","Web World Window","World Web Wire"],0],
+["ई-मेल का उपयोग किसके लिए होता है?",["इलेक्ट्रॉनिक संदेश","खाना पकाने","चित्र छापने","केवल गणना"],0],
+["कंप्यूटर में डेटा स्थायी रूप से रखने का सामान्य उपकरण कौन-सा है?",["RAM","हार्ड डिस्क/SSD","कैश","रजिस्टर"],1],
+["हिंदी वर्णमाला में स्वर का उदाहरण कौन-सा है?",["क","त","अ","म"],2],
+["'दिन' का विलोम शब्द क्या है?",["सुबह","रात","दोपहर","समय"],1],
+["'जल' का समानार्थी शब्द कौन-सा है?",["अग्नि","पवन","नीर","आकाश"],2],
+["'विद्यालय' का अर्थ क्या है?",["खेल का मैदान","पढ़ने का स्थान","अस्पताल","बाजार"],1],
+["भारत का राष्ट्रीय वृक्ष कौन-सा है?",["पीपल","बरगद","नीम","आम"],1],
+["ओलंपिक खेल सामान्यतः कितने वर्ष के अंतराल पर होते हैं?",["2","3","4","5"],2],
+["क्रिकेट की एक टीम में मैदान पर कितने खिलाड़ी होते हैं?",["9","10","11","12"],2],
+["प्रकाश की गति सबसे अधिक किसमें होती है?",["जल","काँच","वायु","निर्वात"],3],
+["पृथ्वी सूर्य की एक परिक्रमा लगभग कितने समय में पूरी करती है?",["24 घंटे","30 दिन","365 दिन","12 घंटे"],2]
+].map((q,i)=>({q:q[0],o:q[1],a:q[2]}));
+
+const ranks=[
+["नवीन योद्धा",0],["प्रारंभिक योद्धा",400],["कांस्य योद्धा",800],["कांस्य रक्षक",1200],["कांस्य प्रहरी",1600],
+["रजत योद्धा",2000],["रजत रक्षक",2400],["रजत प्रहरी",2800],["रजत सेनानी",3200],["रजत विजेता",3600],
+["स्वर्ण योद्धा",4000],["स्वर्ण रक्षक",4400],["स्वर्ण प्रहरी",4800],["स्वर्ण सेनानी",5200],["स्वर्ण विजेता",5600],
+["हीरा योद्धा",6000],["हीरा रक्षक",6500],["हीरा सेनानी",7000],["महायोद्धा",7500],["ज्ञान सम्राट",8000]
+];
+
+const stepNames = {
+  1: "चरण 1: विद्यार्थी का नाम",
+  2: "चरण 2: विद्यार्थी क्रमांक / ID",
+  3: "चरण 3: परीक्षा दिनांक",
+  4: "चरण 4: लाइव इमेज",
+  5: "चरण 5: परीक्षा समय सेटिंग",
+  6: "चरण 6: परीक्षा प्रश्नपत्र",
+  7: "चरण 7: परिणाम, रैंक और PDF सेव"
+};
+
+let currentStep = 1;
+let questions = JSON.parse(localStorage.getItem("weeklyGK50")||"null")||starter;
+let stream = null, photoData = "", submitted = false;
+let singleMode = true, currentIndex = 0;
+let userAnswers = new Array(questions.length).fill(null);
+let timerInterval = null, remainingSeconds = 30*60, selectedMinutes = 30, timerRunning = false;
+let lastReview = [];
+
+function goStep(n){
+  if(n === 2 && !document.getElementById("student").value.trim()){
+    alert("कृपया पहले विद्यार्थी का नाम लिखें।");
+    document.getElementById("student").focus();
+    return;
+  }
+  if(n === 3 && !document.getElementById("studentId").value.trim()){
+    alert("कृपया विद्यार्थी क्रमांक / ID लिखें।");
+    document.getElementById("studentId").focus();
+    return;
+  }
+  if(n === 4 && !document.getElementById("examDate").value){
+    alert("कृपया परीक्षा दिनांक चुनें।");
+    document.getElementById("examDate").focus();
+    return;
+  }
+  if(currentStep === 4 && n !== 4) stopCamera();
+
+  currentStep = n;
+  for(let i=1; i<=7; i++){
+    document.getElementById("step-"+i).classList.toggle("hidden", i !== n);
+  }
+  document.getElementById("stepTitle").textContent = stepNames[n] || "";
+  document.getElementById("stepCount").textContent = `स्टेप ${n} / 7`;
+  document.getElementById("stepProgressBar").style.width = `${Math.round((n/7)*100)}%`;
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+function beginExam(){
+  selectedMinutes=getConfiguredMinutes();
+  remainingSeconds=selectedMinutes*60;
+  goStep(6);
+  renderQuiz();
+  startTimer();
+}
+
+function formatTime(sec){
+  const m=Math.floor(sec/60), s=sec%60;
+  return String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
+}
+function getConfiguredMinutes(){
+  const preset=document.getElementById("timePreset").value;
+  if(preset==="0") return 0;
+  if(preset==="custom"){
+    const val=Math.max(1,Math.min(300,Number(document.getElementById("customMinutes").value)||30));
+    document.getElementById("customMinutes").value=val;
+    return val;
+  }
+  return Number(preset)||30;
+}
+function handleTimePresetChange(){
+  const preset=document.getElementById("timePreset").value;
+  document.getElementById("customTimeWrap").classList.toggle("hidden",preset!=="custom");
+  applySelectedDuration();
+}
+function applySelectedDuration(){
+  if(submitted || timerRunning) return;
+  selectedMinutes=getConfiguredMinutes();
+  remainingSeconds=selectedMinutes*60;
+  updateTimerUI(selectedMinutes===0?"असीमित समय (कोई टाइमर नहीं)":"टाइमर तैयार है।");
+}
+function updateTimerUI(statusText){
+  const disp=document.getElementById("timerDisplay");
+  const meta=document.getElementById("timerMeta");
+  const status=document.getElementById("timerStatus");
+  disp.classList.remove("warn","danger");
+  if(selectedMinutes===0){
+    disp.textContent="∞";
+    meta.textContent="निर्धारित समय: असीमित";
+  }else{
+    disp.textContent=formatTime(remainingSeconds);
+    meta.textContent=`निर्धारित समय: ${selectedMinutes} मिनट`;
+    if(remainingSeconds<=60) disp.classList.add("danger");
+    else if(remainingSeconds<=300) disp.classList.add("warn");
+  }
+  if(statusText) status.textContent=statusText;
+}
+function startTimer(){
+  if(submitted) return;
+  selectedMinutes=getConfiguredMinutes();
+  if(selectedMinutes===0){updateTimerUI("असीमित समय मोड सक्रिय है।");return;}
+  if(remainingSeconds<=0) remainingSeconds=selectedMinutes*60;
+  if(timerRunning) return;
+  timerRunning=true;
+  clearInterval(timerInterval);
+  updateTimerUI("परीक्षा टाइमर चल रहा है (रोका नहीं जा सकता)...");
+  timerInterval=setInterval(()=>{
+    remainingSeconds--;
+    if(remainingSeconds<=0){
+      remainingSeconds=0;
+      stopTimerInternal("समय समाप्त हो गया!");
+      const mode=document.getElementById("autoSubmitToggle").value;
+      if(mode==="auto") submitQuiz(true);
+      else alert("परीक्षा का समय समाप्त हो गया है। कृपया अपना उत्तर जमा करें।");
+      return;
+    }
+    updateTimerUI();
+  },1000);
+}
+function stopTimerInternal(statusText){
+  timerRunning=false;
+  clearInterval(timerInterval);
+  timerInterval=null;
+  if(statusText) updateTimerUI(statusText);
+}
+function resetTimer(){
+  stopTimerInternal("टाइमर रीसेट हो गया।");
+  selectedMinutes=getConfiguredMinutes();
+  remainingSeconds=selectedMinutes*60;
+  updateTimerUI("टाइमर तैयार है।");
+}
+
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function currentRank(x){let n=0;for(let i=0;i<ranks.length;i++)if(x>=ranks[i][1])n=i;return n;}
+function updateProfile(){
+  let x=Math.max(0,Number(localStorage.getItem("weeklyGKScore"))||0),n=currentRank(x),next=ranks[n+1];
+  document.getElementById("profileName").textContent=document.getElementById("student").value||"विद्यार्थी का नाम";
+  document.getElementById("profileId").textContent="ID: "+(document.getElementById("studentId").value||"—");
+  document.getElementById("profileDate").textContent="दिनांक: "+(document.getElementById("examDate").value||"—");
+  document.getElementById("xpText").textContent=x.toLocaleString("en-IN")+" XP";
+  document.getElementById("rankName").textContent="🏅 "+ranks[n][0];
+  if(next){
+    let p=(x-ranks[n][1])/(next[1]-ranks[n][1])*100;
+    document.getElementById("barFill").style.width=Math.max(0,Math.min(100,p))+"%";
+    document.getElementById("nextText").textContent="अगला रैंक: "+next[0]+" · "+(next[1]-x)+" XP और चाहिए";
+  }else{
+    document.getElementById("barFill").style.width="100%";
+    document.getElementById("nextText").textContent="बधाई! सर्वोच्च रैंक प्राप्त।";
+  }
+}
+function renderRanks(){
+  document.getElementById("ranks").innerHTML=ranks.map((r,i)=>`<div class="rank"><div class="medal">${i+1}</div><div><b>${r[0]}</b><small>आवश्यक XP: ${r[1].toLocaleString("en-IN")}</small></div><div class="tag">${i===19?"👑":"⚔️"}</div></div>`).join("");
+}
+
+function toggleEditor(){document.getElementById("editor").classList.toggle("hidden");renderEditor();}
+function renderEditor(){
+  let el=document.getElementById("editor");
+  if(el.classList.contains("hidden"))return;
+  el.innerHTML=questions.map((q,i)=>`<div class="editor"><b>प्रश्न ${i+1}</b><label>प्रश्न</label><textarea rows="2" onchange="questions[${i}].q=this.value">${esc(q.q)}</textarea>${q.o.map((op,j)=>`<label>विकल्प ${"ABCD"[j]}</label><input value="${esc(op)}" onchange="questions[${i}].o[${j}]=this.value">`).join("")}<label>सही उत्तर</label><select onchange="questions[${i}].a=Number(this.value)">${q.o.map((op,j)=>`<option value="${j}" ${q.a===j?"selected":""}>${"ABCD"[j]} - ${esc(op)}</option>`).join("")}</select></div>`).join("")+`<button class="secondary" onclick="saveQuestions()">सभी बदलाव सुरक्षित करें</button>`;
+}
+function saveQuestions(){
+  localStorage.setItem("weeklyGK50",JSON.stringify(questions));
+  userAnswers=new Array(questions.length).fill(null);
+  currentIndex=0;
+  alert("प्रश्न सुरक्षित हो गए।");
+  renderQuiz();renderEditor();
+}
+
+function toggleViewMode(){
+  singleMode=!singleMode;
+  document.getElementById("btnToggleView").textContent=singleMode?"📋 सभी प्रश्न देखें":"1️⃣ एक-एक प्रश्न देखें";
+  document.getElementById("modeHint").textContent=singleMode?"एक बार में एक प्रश्न दिखाई देगा।":"सभी 50 प्रश्न एक साथ दिखाई दे रहे हैं।";
+  document.getElementById("navControls").classList.toggle("hidden",!singleMode);
+  document.getElementById("paletteWrap").classList.toggle("hidden",!singleMode);
+  renderQuiz();
+}
+function renderPalette(){
+  const pal=document.getElementById("palette");
+  pal.innerHTML=questions.map((q,i)=>{
+    const cls=["pbtn"];
+    if(userAnswers[i]!==null) cls.push("answered");
+    if(singleMode && i===currentIndex) cls.push("current");
+    return `<button type="button" class="${cls.join(" ")}" onclick="goQuestion(${i})">${i+1}</button>`;
+  }).join("");
+}
+function renderQuestionCard(i){
+  const q=questions[i], sel=userAnswers[i];
+  return `<div class="qcard">
+    <div class="qhead"><span>प्रश्न ${i+1} / ${questions.length}</span><span class="small">सही = +1 | गलत = -1</span></div>
+    <h3>${esc(q.q)}</h3>
+    ${q.o.map((op,j)=>`<label class="option">
+      <input type="radio" name="q${i}" value="${j}" ${sel===j?"checked":""} ${submitted?"disabled":""} onchange="onAnswerChange(${i},${j})">
+      <span><b>${"ABCD"[j]}.</b> ${esc(op)}</span>
+    </label>`).join("")}
+  </div>`;
+}
+function renderQuiz(){
+  const quizEl=document.getElementById("quiz");
+  if(singleMode){
+    quizEl.innerHTML=renderQuestionCard(currentIndex);
+    document.getElementById("btnPrev").disabled=(currentIndex===0);
+    document.getElementById("btnNext").disabled=(currentIndex===questions.length-1);
+    document.getElementById("btnClearAns").disabled=(submitted || userAnswers[currentIndex]===null);
+  }else{
+    quizEl.innerHTML=questions.map((_,i)=>renderQuestionCard(i)).join("");
+  }
+  updateProgress();
+  renderPalette();
+}
+function goQuestion(idx){
+  if(idx<0 || idx>=questions.length) return;
+  currentIndex=idx;
+  renderQuiz();
+}
+function clearCurrentAnswer(){
+  if(submitted) return;
+  userAnswers[currentIndex]=null;
+  renderQuiz();
+}
+function onAnswerChange(qIndex,optIndex){
+  userAnswers[qIndex]=optIndex;
+  updateProgress();
+  renderPalette();
+  if(singleMode) document.getElementById("btnClearAns").disabled=false;
+}
+function updateProgress(){
+  const n=userAnswers.filter(v=>v!==null).length;
+  document.getElementById("progress").textContent=n+" / "+questions.length+" उत्तर दिए";
+}
+
+function renderReview(filter="wrong"){
+  const box=document.getElementById("reviewBox");
+  if(!lastReview.length){box.innerHTML="";return;}
+  const filtered=lastReview.filter(item=>filter==="all"?true:item.status===filter);
+  if(!filtered.length){
+    const label=filter==="wrong"?"कोई गलत प्रश्न नहीं है।":"कोई बिना उत्तर वाला प्रश्न नहीं है।";
+    box.innerHTML=`<div class="qcard"><b>${label}</b></div>`;
+    return;
+  }
+  box.innerHTML=filtered.map(item=>{
+    const userText=item.userAns===null?"कोई उत्तर नहीं":`${"ABCD"[item.userAns]}. ${esc(item.options[item.userAns])}`;
+    const rightText=`${"ABCD"[item.correctAns]}. ${esc(item.options[item.correctAns])}`;
+    const badge=item.status==="wrong"?"❌ गलत (-1)":item.status==="blank"?"⭕ खाली (0)":"✅ सही (+1)";
+    return `<div class="qcard">
+      <div class="qhead"><span>प्रश्न ${item.num}: ${esc(item.q)}</span><span>${badge}</span></div>
+      <p class="small" style="margin:8px 0 4px"><b>आपका उत्तर:</b> ${userText}</p>
+      <p class="small" style="margin:0;color:#0f766e"><b>सही उत्तर:</b> ${rightText}</p>
+    </div>`;
+  }).join("");
+}
+
+function submitQuiz(autoSubmitted=false){
+  if(submitted){goStep(7);return;}
+  stopTimerInternal("परीक्षा जमा हो गई।");
+  let correct=0,wrong=0,blank=0;
+  questions.forEach((q,i)=>{
+    const v=userAnswers[i];
+    if(v===null) blank++;
+    else if(v===q.a) correct++;
+    else wrong++;
+  });
+  let total=correct-wrong;
+  let prevXP=Number(localStorage.getItem("weeklyGKScore"))||0;
+  let updatedXP=Math.max(0,prevXP+total);
+  localStorage.setItem("weeklyGKScore",String(updatedXP));
+  submitted=true;
+  const usedSec=selectedMinutes>0?Math.max(0,selectedMinutes*60-remainingSeconds):0;
+  const timeInfo=selectedMinutes>0?`<p>⏱️ लिया गया समय: ${formatTime(usedSec)} / ${formatTime(selectedMinutes*60)}${autoSubmitted?" (समय समाप्त होने पर स्वतः जमा)":""}</p>`:"";
+  document.getElementById("result").innerHTML=`<div class="result">${esc(document.getElementById("student").value||"विद्यार्थी")} — परीक्षा परिणाम</div>${timeInfo}<p>✅ सही उत्तर: ${correct} × (+1) = +${correct} अंक</p><p>❌ गलत उत्तर: ${wrong} × (-1) = -${wrong} अंक</p><p>⭕ बिना उत्तर: ${blank} = 0 अंक</p><p><b>इस परीक्षा का कुल स्कोर: ${total} अंक</b></p><p>कुल संचित XP: <b>${updatedXP.toLocaleString("en-IN")} XP</b></p><p>वर्तमान रैंक: <b>${ranks[currentRank(updatedXP)][0]}</b></p>`;
+
+  lastReview=questions.map((q,i)=>{
+    const v=userAnswers[i];
+    const status=v===null?"blank":(v===q.a?"correct":"wrong");
+    return {num:i+1,q:q.q,options:q.o,userAns:v,correctAns:q.a,status};
+  });
+  const wrongCount=lastReview.filter(x=>x.status==="wrong").length;
+  const blankCount=lastReview.filter(x=>x.status==="blank").length;
+  document.getElementById("reviewActions").innerHTML=`
+    <button type="button" class="danger" onclick="renderReview('wrong')">❌ गलत प्रश्न देखें (${wrongCount})</button>
+    <button type="button" class="warn" onclick="renderReview('blank')">⭕ बिना उत्तर वाले (${blankCount})</button>
+    <button type="button" class="light" onclick="renderReview('all')">📋 सभी रिव्यू (${questions.length})</button>
+  `;
+  renderReview(wrongCount>0?"wrong":"all");
+
+  saveAttemptRecord({
+    name: document.getElementById("student").value || "विद्यार्थी",
+    id: document.getElementById("studentId").value || "—",
+    date: document.getElementById("examDate").value || "—",
+    photo: photoData || "",
+    correct, wrong, blank, total,
+    xp: updatedXP,
+    rank: ranks[currentRank(updatedXP)][0],
+    timeText: selectedMinutes>0 ? `${formatTime(usedSec)} / ${formatTime(selectedMinutes*60)}` : "असीमित",
+    review: lastReview
+  });
+  renderAttemptsList();
+  updateProfile();
+  saveProfile(false);
+  goStep(7);
+}
+
+// PDF / File Save Functions
+function saveAsPDF(){window.print();}
+function saveFilePrompt(){
+  const name=(document.getElementById("student").value||"gyan-yoddha").trim().replace(/\s+/g,"-");
+  const date=document.getElementById("examDate").value||new Date().toISOString().slice(0,10);
+  const blob=new Blob([document.documentElement.outerHTML],{type:"text/html;charset=utf-8"});
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download=`${name}-pariksha-${date}.html`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+function handlePdfSave(e){
+  const file=e.target.files[0];
+  if(!file) return;
+  if(file.type!=="application/pdf" && !file.name.toLowerCase().endsWith(".pdf")){
+    alert("कृपया केवल PDF फ़ाइल (.pdf) चुनें।");
+    e.target.value="";
+    return;
+  }
+  const reader=new FileReader();
+  reader.onload=()=>{
+    try{
+      const saved=JSON.parse(localStorage.getItem("savedGyanPdfs")||"[]");
+      saved.push({name:file.name,date:new Date().toLocaleDateString("en-IN"),data:reader.result});
+      localStorage.setItem("savedGyanPdfs",JSON.stringify(saved));
+      renderSavedPdfs();
+      alert("PDF फ़ाइल सफलतापूर्वक सेव हो गई!");
+    }catch(err){
+      alert("यह PDF फ़ाइल बड़ी है। ब्राउज़र स्टोरेज की सीमा के कारण इसे सेव नहीं किया जा सका।");
+    }
+  };
+  reader.readAsDataURL(file);
+  e.target.value="";
+}
+function renderSavedPdfs(){
+  const box=document.getElementById("savedPdfList");
+  const saved=JSON.parse(localStorage.getItem("savedGyanPdfs")||"[]");
+  if(!saved.length){box.innerHTML="";return;}
+  box.innerHTML=saved.map((p,i)=>`<div class="saved-item">
+    <span>📄 <b>${esc(p.name)}</b> <small class="hint">(${esc(p.date)})</small></span>
+    <span>
+      <button class="secondary" style="padding:6px 10px;font-size:13px" onclick="downloadSavedPdf(${i})">⬇ डाउनलोड</button>
+      <button class="danger" style="padding:6px 10px;font-size:13px" onclick="deleteSavedPdf(${i})">🗑 हटाएँ</button>
+    </span>
+  </div>`).join("");
+}
+function downloadSavedPdf(i){
+  const saved=JSON.parse(localStorage.getItem("savedGyanPdfs")||"[]");
+  const p=saved[i];
+  if(!p) return;
+  const a=document.createElement("a");
+  a.href=p.data;
+  a.download=p.name;
+  a.click();
+}
+function deleteSavedPdf(i){
+  if(!confirm("क्या आप इस सेव की गई PDF फ़ाइल को हटाना चाहते हैं?")) return;
+  const saved=JSON.parse(localStorage.getItem("savedGyanPdfs")||"[]");
+  saved.splice(i,1);
+  localStorage.setItem("savedGyanPdfs",JSON.stringify(saved));
+  renderSavedPdfs();
+}
+
+function resetRankOnly(){
+  if(!confirm("क्या आप केवल रैंक और स्कोर (0 अंक) रीसेट करना चाहते हैं?")) return;
+  localStorage.removeItem("weeklyGKScore");
+  updateProfile();
+  renderRanks();
+  alert("रैंक और अंक रीसेट (0 अंक) हो गए हैं।");
+}
+
+function resetExam(fullRefresh=false){
+  if(!confirm("क्या आप उत्तर, परिणाम, रैंक/अंक और टाइमर — सभी को एक साथ रीफ्रेश (0) करना चाहते हैं?")) return;
+  submitted=false;
+  lastReview=[];
+  document.getElementById("reviewActions").innerHTML="";
+  document.getElementById("reviewBox").innerHTML="";
+  userAnswers=new Array(questions.length).fill(null);
+  currentIndex=0;
+  if(fullRefresh){
+    localStorage.removeItem("weeklyGKScore");
+    localStorage.removeItem("gyanYoddhaProfile");
+    document.getElementById("student").value="";
+    document.getElementById("studentId").value="";
+    document.getElementById("examDate").value=new Date().toISOString().slice(0,10);
+    photoData="";
+    stopCamera();
+    const p=document.getElementById("photo");
+    p.src="";p.style.display="none";
+    document.getElementById("video").style.display="block";
+    document.getElementById("profilePhoto").src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Crect width='100%25' height='100%25' fill='%23e2e8f0'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' font-size='42' fill='%2364748b'%3E%3F%3C/text%3E%3C/svg%3E";
+  }
+  document.getElementById("result").innerHTML="परीक्षा जमा करने के बाद सही, गलत और कुल अंक यहाँ दिखेंगे।";
+  resetTimer();
+  updateProfile();
+  renderRanks();
+  goStep(1);
+}
+
+function exportQuestions(){let b=new Blob([JSON.stringify(questions,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="saptahik-gyan-prashn.json";a.click();URL.revokeObjectURL(a.href);}
+function importQuestions(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(!Array.isArray(d)||d.length===0||!d.every(q=>q.q&&Array.isArray(q.o)&&q.o.length===4&&Number.isInteger(q.a)&&q.a>=0&&q.a<4))throw Error();questions=d;saveQuestions();alert("प्रश्न आयात हो गए।");}catch(_){alert("गलत JSON: प्रश्न, चार विकल्प और सही उत्तर आवश्यक हैं।");}};r.readAsText(f);}
+async function startCamera(){try{stopCamera();stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"user"},audio:false});let v=document.getElementById("video");v.srcObject=stream;v.style.display="block";document.getElementById("photo").style.display="none";}catch(e){alert("कैमरा अनुमति दें या गैलरी से फोटो चुनें।");}}
+function stopCamera(){if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;}let v=document.getElementById("video");if(v.srcObject)v.srcObject=null;}
+function showPhoto(data){photoData=data;let p=document.getElementById("photo");p.src=data;p.style.display="block";document.getElementById("video").style.display="none";document.getElementById("profilePhoto").src=data;}
+function takePhoto(){let v=document.getElementById("video");if(!stream||!v.videoWidth){alert("पहले कैमरा चालू करें।");return;}let c=document.getElementById("canvas");c.width=v.videoWidth;c.height=v.videoHeight;c.getContext("2d").drawImage(v,0,0);showPhoto(c.toDataURL("image/jpeg",.8));stopCamera();}
+function choosePhoto(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>showPhoto(r.result);r.readAsDataURL(f);}
+function saveProfile(showAlert=true){let d={name:document.getElementById("student").value,id:document.getElementById("studentId").value,date:document.getElementById("examDate").value,photo:photoData};try{localStorage.setItem("gyanYoddhaProfile",JSON.stringify(d));if(showAlert)alert("विद्यार्थी विवरण सुरक्षित हुआ।");}catch(e){if(showAlert)alert("फोटो बड़ी है; छोटी फोटो चुनें।");}}
+function loadProfile(){
+  try{
+    let d=JSON.parse(localStorage.getItem("gyanYoddhaProfile"));
+    if(d){
+      document.getElementById("student").value=d.name||"";
+      document.getElementById("studentId").value=d.id||"";
+      document.getElementById("examDate").value=d.date||new Date().toISOString().slice(0,10);
+      if(d.photo)showPhoto(d.photo);
+    }else{
+      document.getElementById("examDate").value=new Date().toISOString().slice(0,10);
+    }
+  }catch(e){
+    document.getElementById("examDate").value=new Date().toISOString().slice(0,10);
+  }
+  updateProfile();
+}
+
+
+const ATTEMPTS_KEY = "gyanYoddhaAttemptsV1";
+function getAttempts(){
+  try{ return JSON.parse(localStorage.getItem(ATTEMPTS_KEY)||"[]"); }
+  catch(_){ return []; }
+}
+function saveAttemptRecord(rec){
+  const list = getAttempts();
+  list.unshift(rec);
+  try{
+    localStorage.setItem(ATTEMPTS_KEY, JSON.stringify(list.slice(0, 200)));
+  }catch(_){
+    // Fallback without photo if localStorage quota exceeded
+    const lite = Object.assign({}, rec, {photo: ""});
+    list[0] = lite;
+    try{ localStorage.setItem(ATTEMPTS_KEY, JSON.stringify(list.slice(0, 200))); }catch(__){}
+  }
+}
+function openPhotoModal(src, caption){
+  if(!src) return;
+  document.getElementById("modalImg").src = src;
+  document.getElementById("modalCaption").textContent = caption || "विद्यार्थी फोटो";
+  document.getElementById("photoModal").classList.remove("hidden");
+}
+function closePhotoModal(){
+  document.getElementById("photoModal").classList.add("hidden");
+}
+function openAttemptsDrawer(){
+  goStep(7);
+  setTimeout(()=>{
+    const el = document.getElementById("attemptsPanel");
+    if(el) el.scrollIntoView({behavior:"smooth"});
+  }, 120);
+}
+function getPassThreshold(){
+  const raw = Number(document.getElementById("passMarkInput")?.value);
+  return Number.isFinite(raw) ? raw : 25;
+}
+function renderAttemptsList(){
+  const tbody = document.getElementById("attemptsBody");
+  if(!tbody) return;
+  const q = (document.getElementById("attemptSearch")?.value || "").trim().toLowerCase();
+  const statusFilter = document.getElementById("attemptStatusFilter")?.value || "all";
+  const passMark = getPassThreshold();
+  const sort = document.getElementById("attemptSort")?.value || "newest";
+  let list = getAttempts().map((item, origIdx)=>({item, origIdx})).filter(({item})=>{
+    const score = Number(item.total ?? 0);
+    const isPass = score >= passMark;
+    if(statusFilter === "pass" && !isPass) return false;
+    if(statusFilter === "fail" && isPass) return false;
+    if(!q) return true;
+    return String(item.name||"").toLowerCase().includes(q) || String(item.id||"").toLowerCase().includes(q);
+  });
+  if(sort === "score") list.sort((a,b)=>(b.item.total??0)-(a.item.total??0));
+  else if(sort === "name") list.sort((a,b)=>String(a.item.name||"").localeCompare(String(b.item.name||""),"hi"));
+
+  if(!list.length){
+    tbody.innerHTML = `<tr><td colspan="8" class="small" style="text-align:center;padding:18px">इस फ़िल्टर के लिए कोई परीक्षा रिकॉर्ड नहीं है।</td></tr>`;
+    return;
+  }
+  tbody.innerHTML = list.map(({item, origIdx})=>{
+    const initials = (item.name||"?").trim().slice(0,2).toUpperCase();
+    const avatarHtml = item.photo
+      ? `<img class="stu-avatar" src="${item.photo}" alt="${esc(item.name||"")}" onclick="openPhotoModal('${item.photo}','${esc((item.name||"") + " (" + (item.id||"—") + ")")}')" title="फोटो बड़ा देखें">`
+      : `<div class="stu-avatar-ph">${esc(initials)}</div>`;
+    const score = Number(item.total ?? 0);
+    const isPass = score >= passMark;
+    const statusPill = isPass
+      ? `<span class="pill pill-pass">PASS (पास)</span>`
+      : `<span class="pill pill-fail">FAIL (फेल)</span>`;
+    return `<tr>
+      <td><div class="stu-cell">${avatarHtml}<div><b>${esc(item.name||"अज्ञात")}</b><div class="small">${esc(item.timeText||"")}</div></div></div></td>
+      <td>${esc(item.id||"—")}</td>
+      <td>${esc(item.date||"—")}</td>
+      <td><span class="pill pill-ok">✅ ${item.correct}</span> <span class="small">❌ ${item.wrong} · ⭕ ${item.blank}</span></td>
+      <td><b>${item.total}</b> <span class="small">(${item.xp} XP)</span></td>
+      <td>${statusPill}</td>
+      <td><span class="pill pill-rank">${esc(item.rank||"नवीन योद्धा")}</span></td>
+      <td><div class="row-actions">
+        <button type="button" class="light" onclick="viewAttemptReview(${origIdx})">रिव्यू</button>
+        <button type="button" class="danger" onclick="deleteAttempt(${origIdx})">हटाएँ</button>
+      </div></td>
+    </tr>`;
+  }).join("");
+}
+function viewAttemptReview(idx){
+  const list = getAttempts();
+  const item = list[idx];
+  if(!item || !Array.isArray(item.review)) return alert("इस रिकॉर्ड का रिव्यू उपलब्ध नहीं है।");
+  lastReview = item.review;
+  const wrongCount = lastReview.filter(x=>x.status==="wrong").length;
+  const blankCount = lastReview.filter(x=>x.status==="blank").length;
+  document.getElementById("reviewActions").innerHTML = `
+    <button type="button" class="danger" onclick="renderReview('wrong')">❌ गलत प्रश्न देखें (${wrongCount})</button>
+    <button type="button" class="warn" onclick="renderReview('blank')">⭕ बिना उत्तर वाले (${blankCount})</button>
+    <button type="button" class="light" onclick="renderReview('all')">📋 सभी रिव्यू (${lastReview.length})</button>
+  `;
+  renderReview(wrongCount>0?"wrong":"all");
+  document.getElementById("reviewBox").scrollIntoView({behavior:"smooth"});
+}
+function deleteAttempt(idx){
+  if(!confirm("क्या आप इस विद्यार्थी का रिकॉर्ड हटाना चाहते हैं?")) return;
+  const list = getAttempts();
+  list.splice(idx, 1);
+  localStorage.setItem(ATTEMPTS_KEY, JSON.stringify(list));
+  renderAttemptsList();
+}
+function clearAttemptsList(){
+  if(!confirm("क्या आप पूरी विद्यार्थी सूची हटाना चाहते हैं?")) return;
+  localStorage.removeItem(ATTEMPTS_KEY);
+  renderAttemptsList();
+}
+function exportAttemptsJSON(){
+  const list = getAttempts();
+  const b = new Blob([JSON.stringify(list, null, 2)], {type:"application/json"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(b);
+  a.download = "vidyarthi-pariksha-suchi.json";
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+renderRanks();loadProfile();renderSavedPdfs();renderAttemptsList();
+document.getElementById("student").addEventListener("input",updateProfile);
+document.getElementById("studentId").addEventListener("input",updateProfile);
+document.getElementById("examDate").addEventListener("input",updateProfile);
+</script>
+<div id="photoModal" class="hidden" onclick="closePhotoModal()" style="position:fixed;inset:0;background:#0f172acc;display:flex;align-items:center;justify-content:center;padding:16px;z-index:9999">
+  <div onclick="event.stopPropagation()" style="background:#fff;border-radius:16px;padding:16px;max-width:420px;width:100%;text-align:center;box-shadow:0 20px 50px #0006">
+    <img id="modalImg" alt="विद्यार्थी फोटो" style="width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;border:2px solid #cbd5e1">
+    <div id="modalCaption" style="font-weight:800;margin-top:10px;color:#1e293b"></div>
+    <button type="button" class="light" style="margin-top:10px" onclick="closePhotoModal()">बंद करें</button>
+  </div>
+</div>
+
+</body></html>
